@@ -1,8 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<definitions xmlns="http://www.omg.org/spec/DMN/20151101/dmn.xsd" xmlns:biodi="http://bpmn.io/schema/dmn/biodi/1.0" id="dish" name="Dish" namespace="http://camunda.org/schema/1.0/dmn">
-  <decision id="Decision_18m0rn1" name="DECISION">
-    <extensionElements>
-      <biodi:bounds x="111" y="163" width="180" height="80" />
-    </extensionElements>
-  </decision>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" id="dish" name="Dish" namespace="http://camunda.org/schema/1.0/dmn">
+  <decision id="Decision_18m0rn1" name="DECISION" />
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram id="DMNDiagram_1">
+      <dmndi:DMNPlane id="DMNPlane_1" dmnElementRef="dish">
+        <dmndi:DMNShape id="DMNShape_1" dmnElementRef="Decision_18m0rn1">
+          <dc:Bounds x="111" y="163" width="180" height="80" />
+        </dmndi:DMNShape>
+      </dmndi:DMNPlane>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
 </definitions>

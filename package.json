@@ -28,9 +28,9 @@
   },
   "license": "MIT",
   "devDependencies": {
-    "bpmn-js": "^3.0.4",
+    "bpmn-js": "^18.25.1",
     "chai": "^6.2.2",
-    "dmn-js": "^6.0.0",
+    "dmn-js": "^17.10.2",
     "eslint": "^5.10.0",
     "eslint-plugin-bpmn-io": "^0.6.0",
     "karma": "^6.4.4",

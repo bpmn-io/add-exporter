@@ -31,25 +31,24 @@ describe('add-exporter', function() {
     }));
 
 
-    it('serializing exporter value', function(done) {
+    it('serializing exporter value', async function() {
 
       // given
       var bpmnJS = getBpmnJS();
 
       // when
-      bpmnJS.saveXML(function(err, xml) {
+      var result = await bpmnJS.saveXML();
 
-        expect(xml).to.contain('exporter="foo"');
-        expect(xml).to.contain('exporterVersion="bar"');
+      // then
+      expect(result.xml).to.contain('exporter="foo"');
+      expect(result.xml).to.contain('exporterVersion="bar"');
 
-        done(err);
-      });
     });
 
   });
 
 
-  it('should extend existing instance via helper', function(done) {
+  it('should extend existing instance via helper', async function() {
 
     // given
     var dmnJS = new DmnJS();
@@ -58,16 +57,13 @@ describe('add-exporter', function() {
     AddExporter({ name: 'foo', version: 'bar' }, dmnJS);
 
     // then
-    dmnJS.importXML(dmnXML, function() {
+    await dmnJS.importXML(dmnXML);
 
-      dmnJS.saveXML(function(err, xml) {
+    var result = await dmnJS.saveXML();
 
-        expect(xml).to.contain('exporter="foo"');
-        expect(xml).to.contain('exporterVersion="bar"');
-
-        done(err);
-      });
-    });
+    // then
+    expect(result.xml).to.contain('exporter="foo"');
+    expect(result.xml).to.contain('exporterVersion="bar"');
 
   });
 
