@@ -3,6 +3,8 @@ import {
   getBpmnJS
 } from 'bpmn-js/test/helper';
 
+import { expect } from 'chai';
+
 import BpmnJS from 'bpmn-js';
 import DmnJS from 'dmn-js';
 
@@ -10,8 +12,8 @@ import AddExporter from '../add-exporter';
 
 import AddExporterModule from '..';
 
-var bpmnXML = require('./process.bpmn');
-var dmnXML = require('./decision.dmn');
+import bpmnXML from './process.bpmn';
+import dmnXML from './decision.dmn';
 
 
 describe('add-exporter', function() {

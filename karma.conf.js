@@ -3,57 +3,34 @@
 /* global process */
 
 // configures browsers to run test against
-// any of [ 'ChromeHeadless', 'Chrome', 'Firefox', 'IE', 'PhantomJS' ]
+// any of [ 'ChromeHeadless', 'Chrome', 'Firefox' ]
 var browsers =
   (process.env.TEST_BROWSERS || 'ChromeHeadless')
     .replace(/^\s+|\s+$/, '')
-    .split(/\s*,\s*/g)
-    .map(function(browser) {
-      if (browser === 'ChromeHeadless') {
-        process.env.CHROME_BIN = require('puppeteer').executablePath();
+    .split(/\s*,\s*/g);
 
-        // workaround https://github.com/GoogleChrome/puppeteer/issues/290
-        if (process.platform === 'linux') {
-          return 'ChromeHeadless_Linux';
-        }
-      }
-
-      return browser;
-    });
-
+var suite = 'test/test.js';
 
 module.exports = function(karma) {
+
   karma.set({
 
     frameworks: [
       'mocha',
-      'chai'
+      'webpack'
     ],
 
     files: [
-      'test/test.js'
+      suite
     ],
 
     preprocessors: {
-      'test/test.js': [ 'webpack' ]
+      [suite]: [ 'webpack' ]
     },
 
-    reporters: 'dots',
+    reporters: [ 'tldr' ],
 
-    browsers: browsers,
-
-    browserNoActivityTimeout: 30000,
-
-    customLaunchers: {
-      ChromeHeadless_Linux: {
-        base: 'ChromeHeadless',
-        flags: [
-          '--no-sandbox',
-          '--disable-setuid-sandbox'
-        ],
-        debug: true
-      }
-    },
+    browsers,
 
     autoWatch: false,
     singleRun: true,
@@ -63,8 +40,8 @@ module.exports = function(karma) {
       module: {
         rules: [
           {
-            test: /\.(bpmn|dmn)$/,
-            use: 'raw-loader'
+            test: /\.dmn|\.bpmn$/,
+            type: 'asset/source'
           }
         ]
       }
