@@ -8,9 +8,9 @@ import { expect } from 'chai';
 import BpmnJS from 'bpmn-js';
 import DmnJS from 'dmn-js';
 
-import AddExporter from '../add-exporter';
+import AddExporter from '../add-exporter.js';
 
-import AddExporterModule from '..';
+import AddExporterModule from '../index.js';
 
 import bpmnXML from './process.bpmn';
 import dmnXML from './decision.dmn';
